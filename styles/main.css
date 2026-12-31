@@ -337,6 +337,7 @@ body {
   background: var(--banner-heading-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
   border: none;
   box-shadow: none;
   padding: 0;
@@ -457,6 +458,7 @@ nav#topNav {
   background: var(--logo-text-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 nav .image {
