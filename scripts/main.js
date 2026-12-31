@@ -291,8 +291,57 @@ function initContactForm() {
 }
 
 
-// --- 9. Initializing all modules on DOM ready ---
+// --- 9. Dark / Light Theme Toggle ---
+function initThemeToggle() {
+  const toggleBtn = document.getElementById("theme-toggle");
+  if (!toggleBtn) return;
+
+  const root = document.documentElement;
+  const labelEl = toggleBtn.querySelector(".theme-label");
+
+  function applyTheme(theme) {
+    const isLight = theme === "light";
+    root.setAttribute("data-theme", theme);
+    toggleBtn.setAttribute("aria-pressed", String(isLight));
+
+    const nextAction = isLight ? "Switch to dark theme" : "Switch to light theme";
+    toggleBtn.setAttribute("aria-label", nextAction);
+    toggleBtn.setAttribute("title", nextAction);
+
+    if (labelEl) {
+      labelEl.textContent = isLight ? "Dark" : "Light";
+    }
+  }
+
+  let savedTheme = "dark";
+  try {
+    const stored = localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark") {
+      savedTheme = stored;
+    }
+  } catch (e) {
+    // Ignore storage access errors
+  }
+
+  applyTheme(savedTheme);
+
+  toggleBtn.addEventListener("click", () => {
+    const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    applyTheme(next);
+
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {
+      // Ignore storage access errors
+    }
+  });
+}
+
+
+// --- 10. Initializing all modules on DOM ready ---
 document.addEventListener("DOMContentLoaded", () => {
+  initThemeToggle();
   initCountdown();
   showSlides(1, 0);
   showSlides(1, 1);
